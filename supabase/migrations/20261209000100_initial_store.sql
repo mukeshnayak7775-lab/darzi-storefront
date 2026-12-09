@@ -51,12 +51,13 @@ create table if not exists public.store_settings (
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
-as $$
+set search_path = pg_catalog
+as $
 begin
   new.updated_at = now();
   return new;
 end;
-$$;
+$;
 
 drop trigger if exists products_set_updated_at on public.products;
 create trigger products_set_updated_at
