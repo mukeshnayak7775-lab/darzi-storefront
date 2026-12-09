@@ -5,11 +5,11 @@
 insert into public.profiles (id, role)
 select id, 'admin'
 from auth.users
-where lower(email) = lower('REPLACE-WITH-OWNER-EMAIL@example.com')
+where lower(email) = lower('itsvasu558@gmail.com')
 on conflict (id) do update set role = 'admin';
 
 -- Verify exactly one owner profile was created:
 select u.email, p.role
 from auth.users u
 join public.profiles p on p.id = u.id
-where lower(u.email) = lower('REPLACE-WITH-OWNER-EMAIL@example.com');
+where lower(u.email) = lower('itsvasu558@gmail.com');
